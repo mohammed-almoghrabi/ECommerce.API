@@ -1,5 +1,6 @@
 ﻿using ECommerce.API.Models;
 using ECommerce.API.Repository;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +9,7 @@ namespace ECommerce.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoriesRepository _categoriesRepository;
@@ -38,6 +40,7 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpPost("")]
+        [Authorize(Roles = "User,Admin")]
         public async Task<IActionResult> AddCategory([FromBody] CategoriesModel categoryModel)
         {
             var category = await _categoriesRepository.AddCategoryAsync(categoryModel);
@@ -45,6 +48,7 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateCategory([FromBody] CategoriesModel categoryModel, [FromRoute] int id)
         {
             var Updatecategory = await _categoriesRepository.UpdateCategory(id,categoryModel);
@@ -57,6 +61,7 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpPatch("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdatePatchCategory([FromBody] JsonPatchDocument categoriesModel, [FromRoute] int id) 
         {
             await _categoriesRepository.UpdateCategoryPatch(id,categoriesModel);

@@ -1,5 +1,6 @@
 ﻿using ECommerce.API.Models;
 using ECommerce.API.Repository;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,7 @@ namespace ECommerce.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ProductsController : ControllerBase
     {
         private readonly IProductsRepository _productsRepository;
@@ -19,6 +21,7 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpGet("")]
+
         public async Task<IActionResult> GetProducts()
         {
             var products = await _productsRepository.GetProductsAsync();
@@ -37,6 +40,7 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpPost("")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> AddProduct([FromBody] ProductModel productModel) 
         {
             var product= await _productsRepository.AddProduct(productModel);
@@ -45,6 +49,7 @@ namespace ECommerce.API.Controllers
 
         // لا تنسى الPATCH
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateProduct([FromBody] ProductModel productModel,[FromRoute]int id)
         {
             var Updateproduct = await _productsRepository.UpdateProduct(id,productModel);
@@ -57,7 +62,7 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpDelete("{id}")]
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteProduct([FromRoute] int id)
         {
             await _productsRepository.DeleteProduct(id);
@@ -65,7 +70,7 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpPatch("{id}")]
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> PatchProduct([FromBody] JsonPatchDocument productModel, [FromRoute] int id) 
         {
             await _productsRepository.UpdateProductPatch(id,productModel);

@@ -1,8 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using ECommerce.API.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace ECommerce.API.Data
 {
-    public class ProductsStoreContext:DbContext
+    public class ProductsStoreContext:IdentityDbContext<ApplicationUser>
     {
         public ProductsStoreContext(DbContextOptions<ProductsStoreContext> options):base(options)
 
