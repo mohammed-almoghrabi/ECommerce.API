@@ -7,5 +7,6 @@ namespace ECommerce.API.Repository
     {
         Task<IdentityResult> RegisterAsync(RegisterModel registerModel);
         Task<string> LoginAsync(LoginModel loginModel);
+        Task<IdentityResult> ResetPasswordAsync(ResetPasswordModel resetPasswordModel);
     }
 }

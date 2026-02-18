@@ -38,6 +38,18 @@ namespace ECommerce.API.Controllers
             }
             return Ok(result);
         }
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordModel resepasswordmodel)
+        {
+            var result = await _authRepository.ResetPasswordAsync(resepasswordmodel);
+
+            if (result == null) return NotFound("User not found");
+
+            if (result.Succeeded)
+                return Ok("Password has been reset successfully!");
+
+            return BadRequest(result.Errors);
+        }
 
 
     }

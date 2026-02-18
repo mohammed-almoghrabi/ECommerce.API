@@ -79,5 +79,16 @@ namespace ECommerce.API.Repository
                 );
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
+        public async Task<IdentityResult> ResetPasswordAsync(ResetPasswordModel resetPasswordModel)
+        {
+            var user = await _userManager.FindByEmailAsync(resetPasswordModel.Email);
+            if (user == null) return null;
+
+            // توليد "Token" لإعادة التعيين (Identity يتطلب هذا للأمان)
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+
+            // تنفيذ عملية التغيير
+            return await _userManager.ResetPasswordAsync(user, token, resetPasswordModel.NewPassword);
+        }
     }
 }
